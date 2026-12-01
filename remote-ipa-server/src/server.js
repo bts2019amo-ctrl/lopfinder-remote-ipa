@@ -60,7 +60,13 @@ app.use(helmet({
   referrerPolicy: { policy: "no-referrer" },
 }));
 app.use(express.json({ limit: "32kb" }));
-app.use(express.static(path.join(appRoot, "public"), { index: "index.html", maxAge: "1h" }));
+app.use(express.static(path.join(appRoot, "public"), {
+  index: "index.html",
+  maxAge: 0,
+  setHeaders(res) {
+    res.setHeader("Cache-Control", "no-cache");
+  },
+}));
 
 function readLatestManifest() {
   return fs.readFile(manifestPath, "utf8")

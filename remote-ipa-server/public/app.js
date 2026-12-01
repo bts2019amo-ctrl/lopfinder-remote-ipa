@@ -1,6 +1,7 @@
 const form = document.querySelector('#upload-form');
 const tokenInput = document.querySelector('#upload-token');
 const ipaInput = document.querySelector('#ipa-file');
+const ipaFileName = document.querySelector('#ipa-file-name');
 const uploadButton = document.querySelector('#upload-button');
 const uploadStatus = document.querySelector('#upload-status');
 const currentApp = document.querySelector('#current-app');
@@ -24,6 +25,11 @@ function addLine(parent, text, className = 'details') {
   line.textContent = text;
   parent.append(line);
 }
+
+ipaInput.addEventListener('change', () => {
+  const file = ipaInput.files?.[0];
+  ipaFileName.textContent = file ? file.name : 'Nenhum arquivo selecionado';
+});
 
 async function loadCurrentIPA() {
   currentApp.replaceChildren();
@@ -82,6 +88,7 @@ form.addEventListener('submit', async (event) => {
     uploadStatus.textContent = 'IPA publicada. O app já pode baixar esta versão.';
     tokenInput.value = '';
     ipaInput.value = '';
+    ipaFileName.textContent = 'Nenhum arquivo selecionado';
     await loadCurrentIPA();
   } catch (error) {
     uploadStatus.textContent = error.message || 'Não foi possível publicar a IPA.';

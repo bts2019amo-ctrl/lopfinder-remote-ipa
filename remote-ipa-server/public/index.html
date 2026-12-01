@@ -46,8 +46,15 @@
           <input id="upload-token" name="token" type="password" autocomplete="current-password" required minlength="32" placeholder="Cole aqui o token configurado no Render">
 
           <label for="ipa-file">Arquivo IPA</label>
-          <input id="ipa-file" name="ipa" type="file" accept=".ipa,application/octet-stream" required>
-          <p class="field-hint">Máximo: 450 MiB. Não envie arquivos P12 nem chaves privadas.</p>
+          <div class="file-picker">
+            <span class="file-picker-icon" aria-hidden="true">↑</span>
+            <span class="file-picker-copy">
+              <span class="file-picker-title">Toque para escolher uma IPA</span>
+              <span id="ipa-file-name" class="file-picker-name" aria-live="polite">Nenhum arquivo selecionado</span>
+            </span>
+            <input id="ipa-file" name="ipa" type="file" accept=".ipa,application/zip,application/octet-stream" aria-label="Selecionar arquivo IPA" aria-describedby="ipa-file-hint" required>
+          </div>
+          <p id="ipa-file-hint" class="field-hint">Toque na área para abrir Arquivos e selecionar uma IPA. Máximo: 450 MiB. Não envie P12 nem chaves privadas.</p>
 
           <button id="upload-button" type="submit">
             <span>Publicar IPA</span>
