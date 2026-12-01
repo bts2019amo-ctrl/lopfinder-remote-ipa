@@ -12,7 +12,7 @@ Referências oficiais do Render: [Blueprints](https://render.com/docs/blueprint-
 
 No primeiro deploy, o Render pedirá `UPLOAD_TOKEN`. Defina um segredo aleatório com pelo menos 32 caracteres e guarde-o em um gerenciador de senhas. Esse token é usado somente no site para publicar; ele não vai dentro do app. Não o coloque no GitHub.
 
-Abra o endereço HTTPS do serviço, informe o token e envie uma IPA já assinada. A primeira IPA fixa o Bundle ID autorizado; as próximas precisam manter exatamente o mesmo Bundle ID. O servidor rejeita uploads concorrentes, verifica a estrutura ZIP, exige exatamente um app e um perfil, lê nome/versão/Bundle ID do `Info.plist`, confere validade, certificados públicos e compatibilidade do Bundle ID no perfil, calcula SHA-256 e só então publica o arquivo. O servidor não valida criptograficamente a assinatura de código; o iOS ainda precisa aceitar a assinatura durante a instalação. Uploads posteriores não substituem a versão ativa se as validações falharem.
+Abra o endereço HTTPS do serviço, informe o token e envie uma IPA assinada. A primeira IPA fixa o Bundle ID autorizado; as próximas precisam manter exatamente o mesmo Bundle ID. O servidor rejeita uploads concorrentes, verifica a estrutura ZIP, exige exatamente um app e um perfil legível, lê nome/versão/Bundle ID do `Info.plist`, confere validade do perfil e presença de certificados públicos, calcula SHA-256 e só então publica o arquivo. O servidor não rejeita a IPA por diferença entre o Bundle ID e o `application-identifier` do perfil, nem valida criptograficamente a assinatura de código. Isso permite o upload, mas não garante instalação: o iOS decide se aceita o perfil e a assinatura. Uploads posteriores não substituem a versão ativa se as demais validações falharem.
 
 ## Uso
 
@@ -22,7 +22,7 @@ Abra o endereço HTTPS do serviço, informe o token e envie uma IPA já assinada
 - `POST /api/admin/upload` publica uma nova IPA; exige `Authorization: Bearer <UPLOAD_TOKEN>`.
 - `GET /healthz` é o health check do Render.
 
-A IPA deve chegar pronta e assinada com um perfil de provisionamento instalável. Este serviço não recebe P12, não armazena chave privada e não reassina aplicativos. O app consulta os certificados públicos permitidos pelo perfil da IPA e valida o SHA-256 antes de importá-la para o fluxo de instalação existente.
+A IPA deve chegar pronta e assinada, com um perfil legível e válido. Este serviço não recebe P12, não armazena chave privada e não reassina aplicativos. O app exibe os certificados públicos encontrados no perfil e valida o SHA-256 antes de importá-la para o fluxo de instalação existente; a aceitação final do Bundle ID, perfil e assinatura continua a cargo do iOS.
 
 ## Desenvolvimento local
 

@@ -218,14 +218,7 @@ async function inspectIPA(ipaPath) {
   if (!Array.isArray(publicCertificates) || publicCertificates.length === 0) {
     throw new Error("O perfil não contém certificados públicos de desenvolvedor.");
   }
-  const applicationIdentifier = String(profile?.Entitlements?.["application-identifier"] || "");
-  const profileBundlePattern = applicationIdentifier.split(".").slice(1).join(".");
-  const bundleMatchesProfile = profileBundlePattern === bundleIdentifier
-    || profileBundlePattern === "*"
-    || (profileBundlePattern.endsWith(".*") && bundleIdentifier.startsWith(profileBundlePattern.slice(0, -1)));
-  if (!bundleMatchesProfile) {
-    throw new Error("O Bundle ID do app não corresponde ao perfil de provisionamento.");
-  }
+  // Keep Bundle ID metadata, but leave profile compatibility to iOS at install time.
 
   const appName = String(info.CFBundleDisplayName || info.CFBundleName || bundleIdentifier).trim().slice(0, 160);
   const appVersion = String(info.CFBundleShortVersionString || info.CFBundleVersion || "").trim().slice(0, 80);
